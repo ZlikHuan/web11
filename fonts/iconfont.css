@@ -1,0 +1,33 @@
+@font-face {
+  font-family: "iconfont"; /* Project id  */
+  src: url('iconfont.ttf?t=1764070458583') format('truetype');
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-zuobian:before {
+  content: "\e799";
+}
+
+.icon-youbian:before {
+  content: "\e79a";
+}
+
+.icon-aixin:before {
+  content: "\e8ab";
+}
+
+.icon-yanjing:before {
+  content: "\e8bf";
+}
+
+.icon-pinglun:before {
+  content: "\e609";
+}
+

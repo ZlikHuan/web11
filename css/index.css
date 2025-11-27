@@ -1,0 +1,788 @@
+.banner {
+    height: 500px;
+    background-color: #f5f5f5;
+}
+
+.sidebar {
+    background-color: #626262;
+    float: left;
+    width: 250px;
+    height: 500px;
+    margin-left: 0px;
+    /* border-radius: 8px; */
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, .2);
+}
+
+.banner .sidebar li {
+    height: 50px;
+    line-height: 50px;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+    transition: background-color 0.3s ease;
+}
+
+.banner .sidebar li:last-child {
+    border-bottom: none;
+    /* 最后一项移除边框 */
+}
+
+.banner .sidebar a {
+    position: relative;
+    padding-left: 36px;
+    padding-right: 19px;
+    display: block;
+    height: 50px;
+    color: white;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.banner .sidebar a span {
+    margin-left: 15px;
+    font-size: 14px;
+}
+
+.banner .sidebar a:hover {
+    background-color: #27ba9b;
+    padding-left: 40px;
+}
+
+.banner .sidebar a::after {
+    content: "";
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid white;
+    border-right: 2px solid white;
+    transform: translateY(-50%) rotate(45deg);
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.banner .sidebar a:hover::after {
+    opacity: 1;
+    /* 悬停时箭头更明显 */
+}
+
+.carousel {
+    float: left;
+    height: 500px;
+    width: 990px;
+    background-color: pink;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 轮播图箭头样式 */
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: background-color 0.3s ease;
+}
+
+.carousel-arrow:hover {
+    background-color: rgba(88, 85, 85, 0.6);
+}
+
+.carousel-arrow.prev {
+    left: 20px;
+}
+
+.carousel-arrow.next {
+    right: 20px;
+}
+
+.arrow-icon {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.prev-icon {
+    background-image: url(../icon/箭头_列表向左_o.svg);
+    /* 左箭头图标 */
+}
+
+.next-icon {
+    background-image: url(../icon/箭头_列表向右_o.svg);
+    /* 右箭头图标 */
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carousel-indicators {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.indicator {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    margin: 0 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.indicator.active,
+.indicator:hover {
+    background-color: #27ba9b;
+}
+
+/* 新鲜好物 */
+.goods {
+    width: 1240px;
+    margin: 30px auto;
+}
+
+.goods .title {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+}
+
+.goods .title h3 {
+    font-size: 30px;
+    font-weight: 400;
+    color: #333;
+}
+
+.goods .title p {
+    font-size: 16px;
+    color: #999;
+    margin-left: 20px;
+    display: inline-block;
+    position: absolute;
+    left: 250px;
+}
+
+.goods .title-text {
+    display: flex;
+    align-items: center;
+}
+
+.goods .title .all {
+    color: #999;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.goods .title .all:hover {
+    color: #ff6700;
+}
+
+.goods .bd {
+    display: flex;
+    justify-content: space-between;
+}
+
+.goods .bd li {
+    width: 280px;
+    height: 360px;
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.goods .bd li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.goods .bd li img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.goods .bd li .price {
+    padding: 20px;
+}
+
+.goods .bd li .price p:first-child {
+    margin-bottom: 10px;
+}
+
+.goods .bd li .price p:first-child a {
+    font-size: 16px;
+    color: #333;
+    text-decoration: none;
+}
+
+.goods .bd li .price p:first-child a:hover {
+    color: #ff6700;
+}
+
+.goods .bd li .price p:last-child {
+    font-size: 20px;
+    color: #ff6700;
+    font-weight: bold;
+}
+
+/* 人气推荐 */
+.recommend-title {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 1240px;
+    margin: 0 auto;
+}
+
+.recommend-title h3 {
+    font-size: 30px;
+    font-weight: 400;
+    color: #333;
+}
+
+.recommend-title p {
+    font-size: 16px;
+    color: #999;
+    margin-left: 20px;
+    display: inline-block;
+}
+
+.recommend-title-text {
+    display: flex;
+    align-items: center;
+}
+
+.recommend-title .all {
+    color: #999;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.recommend-title .all:hover {
+    color: #ff6700;
+}
+
+.recommend {
+    display: flex;
+    justify-content: space-between;
+    width: 1240px;
+    margin: 30px auto;
+}
+
+.recommend li {
+    width: 280px;
+    height: 360px;
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.recommend li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.recommend li img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.recommend li .price {
+    padding: 20px;
+}
+
+.recommend li .price p:first-child {
+    margin-bottom: 10px;
+}
+
+.recommend li .price p:first-child a {
+    font-size: 16px;
+    color: #333;
+    text-decoration: none;
+}
+
+.recommend li .price p:first-child a:hover {
+    color: #ff6700;
+}
+
+.recommend li .price p:last-child {
+    font-size: 14px;
+    color: #999;
+    margin-top: 5px;
+}
+
+/* 热门品牌 */
+.brand {
+    width: 100%;
+    background-color: #fff;
+    padding: 30px 0;
+}
+
+.brand .wrapper {
+    width: 1240px;
+    margin: 0 auto;
+}
+
+.brand .title {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: -30px;
+}
+
+.brand .title h3 {
+    font-size: 30px;
+    font-weight: 400;
+    color: #333;
+
+}
+
+.brand .title p {
+    font-size: 16px;
+    color: #999;
+    margin-left: 20px;
+    display: inline-block;
+    position: absolute;
+    left: 250px;
+}
+
+.brand .title-text {
+    display: flex;
+    align-items: center;
+}
+
+.brand .jiantou {
+    display: flex;
+    align-items: center;
+}
+
+.brand .jiantou span {
+    width: 30px;
+    height: 30px;
+    background-color: #f5f5f5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.brand .jiantou span:hover {
+    background-color: #ff6700;
+    color: #fff;
+}
+
+.brand ul {
+    display: flex;
+    justify-content: space-between;
+}
+
+.brand li {
+    background-color: #f8f8f8;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.brand li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.brand li img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* 生鲜区域 */
+.content {
+    width: 1240px;
+    margin: 30px auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+.content .left {
+    width: 240px;
+    height: 620px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.content .left img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.content .right {
+    width: 980px;
+}
+
+.content .right ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.content .right li {
+    width: 230px;
+    height: 300px;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.content .right li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.content .right li img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.content .right li a {
+    display: block;
+    padding: 15px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.content .right li a:hover {
+    color: #ff6700;
+}
+
+.content .right li span {
+    display: block;
+    padding: 0 15px 15px;
+    color: #ff6700;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.content .right li span i {
+    font-size: 14px;
+    font-style: normal;
+}
+
+/* 生鲜标题区域 */
+.fresh.wrapper {
+    width: 1240px;
+    margin: 0 auto;
+}
+
+.fresh .title {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.fresh .title h3 {
+    font-size: 30px;
+    font-weight: 400;
+    color: #333;
+}
+
+.fresh .title ul {
+    display: flex;
+    align-items: center;
+}
+
+.fresh .title li {
+    margin: 0 15px;
+}
+
+.fresh .title li:first-child {
+    margin-left: 30px;
+}
+
+.fresh .title ul {
+    margin-right: auto;
+    margin-left: 30px;
+}
+
+.fresh .title li a {
+    font-size: 16px;
+    color: black;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.fresh .title li a:hover,
+.fresh .title li a.active {
+    color: #ff6700;
+}
+
+.fresh .title .all {
+    color: #999;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.fresh .title .all:hover {
+    color: #ff6700;
+}
+
+/* 最新专题 */
+.topic {
+    width: 1240px;
+    margin: 30px auto;
+}
+
+.topic .title {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topic .title h3 {
+    font-size: 30px;
+    font-weight: 400;
+    color: #333;
+}
+
+.topic .title .all {
+    color: #999;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.topic .title .all:hover {
+    color: #ff6700;
+}
+
+.topic ul {
+    display: flex;
+    justify-content: space-between;
+}
+
+.topic li {
+    width: 390px;
+    height: 300px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.topic li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.topic li img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.topic li div {
+    padding: 15px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.topic li div span {
+    font-size: 14px;
+    color: #999;
+}
+
+.topic li div span i {
+    font-style: normal;
+    margin-left: 5px;
+}
+
+/* 底部footer */
+.footer {
+    background-color: #fafafa;
+    padding: 30px 0;
+    margin-top: 50px;
+}
+
+.footer .wrapper {
+    width: 1240px;
+    margin: 0 auto;
+}
+
+/* 服务部分 */
+.footer .service {
+    padding: 30px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.footer .service ul {
+    display: flex;
+    justify-content: space-around;
+}
+
+.footer .service li {
+    text-align: center;
+}
+
+.footer .service h5 {
+    font-size: 20px;
+    font-weight: 400;
+    color: #333;
+    margin: 10px 0;
+}
+
+.footer .service li:hover h5 {
+    color: #ff6700;
+}
+
+/* 帮助中心 */
+.footer .help {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 0;
+}
+
+.footer .help dl {
+    flex: 1;
+}
+
+.footer .help dt {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.footer .help dd {
+    margin-bottom: 10px;
+}
+
+.footer .help dd a {
+    color: #999;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.footer .help dd a:hover {
+    color: #ff6700;
+}
+
+.footer .help .right {
+    width: 200px;
+    text-align: center;
+}
+
+.footer .help .right ul {
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer .help .right li {
+    text-align: center;
+}
+
+.footer .help .right img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+}
+
+.footer .help .right p {
+    font-size: 14px;
+    color: #999;
+}
+
+/* 版权信息 */
+.footer .copyright {
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid #e0e0e0;
+}
+
+.footer .copyright p {
+    margin: 10px 0;
+    color: #999;
+}
+
+.footer .copyright a {
+    color: #999;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.footer .copyright a:hover {
+    color: #ff6700;
+}
+
+@font-face {
+  font-family: 'iconfont';
+  src: url('iconfont.ttf?t=1764070458583') format('truetype');
+}
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
